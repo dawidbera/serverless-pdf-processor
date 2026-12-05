@@ -37,3 +37,18 @@ output "dlq_arn" {
   description = "ARN of the SQS Dead Letter Queue."
   value       = aws_sqs_queue.dlq.arn
 }
+
+output "lambda_function_name" {
+  description = "Name of the deployed PDF processor Lambda function."
+  value       = aws_lambda_function.pdf_processor.function_name
+}
+
+output "lambda_function_arn" {
+  description = "ARN of the deployed PDF processor Lambda function."
+  value       = aws_lambda_function.pdf_processor.arn
+}
+
+output "lambda_role_arn" {
+  description = "ARN of the IAM execution role attached to the Lambda function."
+  value       = aws_iam_role.lambda_exec.arn
+}

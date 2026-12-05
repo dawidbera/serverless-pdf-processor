@@ -57,3 +57,51 @@ variable "environment" {
   type        = string
   default     = "local"
 }
+
+variable "lambda_function_name" {
+  description = "Name of the PDF processor AWS Lambda function."
+  type        = string
+  default     = "pdf-processor"
+}
+
+variable "lambda_jar_path" {
+  description = "Path to the shaded Lambda deployment JAR relative to the infra directory."
+  type        = string
+  default     = "../backend/target/pdf-processor-lambda.jar"
+}
+
+variable "lambda_artifact_key" {
+  description = "S3 object key for storing the Lambda JAR in the artifacts bucket."
+  type        = string
+  default     = "lambda/pdf-processor-lambda.jar"
+}
+
+variable "lambda_timeout_seconds" {
+  description = "Lambda execution timeout in seconds."
+  type        = number
+  default     = 30
+}
+
+variable "lambda_memory_mb" {
+  description = "Memory allocated to the Lambda function in MB."
+  type        = number
+  default     = 512
+}
+
+variable "lambda_max_retry_attempts" {
+  description = "Maximum asynchronous invocation retry attempts before routing to the DLQ."
+  type        = number
+  default     = 2
+}
+
+variable "uploads_prefix" {
+  description = "S3 key prefix filter for triggering the PDF processor Lambda."
+  type        = string
+  default     = "uploads/"
+}
+
+variable "uploads_suffix" {
+  description = "S3 key suffix filter for triggering the PDF processor Lambda."
+  type        = string
+  default     = ".pdf"
+}
