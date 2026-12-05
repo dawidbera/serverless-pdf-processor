@@ -1,0 +1,10 @@
+aws_region            = "us-east-1"
+aws_endpoint_url      = "http://localhost:4566"
+aws_access_key        = "test"
+aws_secret_key        = "test"
+use_localstack        = true
+uploads_bucket_name   = "pdf-uploads"
+artifacts_bucket_name = "lambda-artifacts"
+results_queue_name    = "pdf-results-queue"
+dlq_name              = "pdf-dlq"
+environment           = "local"
