@@ -26,10 +26,6 @@ resource "aws_lambda_function" "pdf_processor" {
   memory_size      = var.lambda_memory_mb
   timeout          = var.lambda_timeout_seconds
 
-  dead_letter_config {
-    target_arn = aws_sqs_queue.dlq.arn
-  }
-
   environment {
     variables = {
       RESULTS_QUEUE_URL = aws_sqs_queue.results.url
